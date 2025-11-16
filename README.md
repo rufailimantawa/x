@@ -22,6 +22,42 @@ Laamu is not decided to start developing the compiler.
 
 > Probably nothing much.
 
+## Infrastructure Diagrams
+
+### Compiler Diagram
+
+
+```txt
+ ┌─────────────┐      ┌────────────┐      ┌────────────┐
+ │   Input     │      │   Laamu    │      │   Target   │
+ │ Arguments   │─────🯛│  Compiler  │─────🯛│   Output   │
+ │             │      │            │      │            │
+ └─────────────┘      └────────────┘      └────────────┘
+```
+
+## Compiler w/ Phases Diagram
+
+```txt
+Compiler Phases
+1. Frontend
+2. Middle-end
+3. Backend
+                   ┌─────────────────────────────────────────────────────┐
+                   │                                                     │
+ ┌─────────────┐   │   ┌────────────┐   ┌────────────┐   ┌───────────┐   │   ┌────────────┐
+ │   Input     │   │   │            │   │            │   │           │   │   │   Target   │
+ │ Arguments   │──🯛│──🯛│  Frontend  │──🯛│ Middle-end │──🯛│  Backend  │──🯛│──🯛│   Output   │
+ │             │   │   │            │   │            │   │           │   │   │            │
+ └─────────────┘   │   └────────────┘   └────────────┘   └───────────┘   │   └────────────┘
+                   │                                      Laamu Compiler │
+                   └─────────────────────────────────────────────────────┘
+Input Argument: The source program and the compiler options
+Frontend: Analyzer (source program Recognizing)
+Middle-end: The Optimizer (IR analysis and transformation)
+Backend: The Generator (code emitting)
+Target Output: The output of the compiler
+```
+
 ## Questions and Answer
 
 ### Why designed the program?
