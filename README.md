@@ -8,13 +8,13 @@ Laamu is a modern, toy system programming language without a compiler, syntax de
 
 | Letter | Word           |
 | :----: | -------------- |
-| P      | Productivity   |
-| E      | Efficiency     |
-| R      | Reliability    |
-| F      | Flexibility    |
-| E      | Expressiveness |
-| C      | Correctness    |
-| T      | Timeliness     |
+|   P    | Productivity   |
+|   E    | Efficiency     |
+|   R    | Reliability    |
+|   F    | Flexibility    |
+|   E    | Expressiveness |
+|   C    | Correctness    |
+|   T    | Timeliness     |
 
 ## Development Status
 
@@ -26,43 +26,46 @@ Laamu is not decided to start developing the compiler.
 
 ### Compiler Diagram
 
+```mermaid
+flowchart LR;
+    InputArgs[Input\n Arguments]
+    Compiler[Laamu Compiler]
+    OutTarget[Target\n Output]
 
-```txt
- ┌─────────────┐      ┌────────────┐      ┌────────────┐
- │   Input     │      │   Laamu    │      │   Target   │
- │ Arguments   │─────🯛│  Compiler  │─────🯛│   Output   │
- │             │      │            │      │            │
- └─────────────┘      └────────────┘      └────────────┘
+    InputArgs-->Compiler
+    Compiler-->OutTarget
 ```
 
 ## Compiler w/ Phases Diagram
 
-```txt
-Compiler Phases
-1. Frontend
-2. Middle-end
-3. Backend
-                   ┌─────────────────────────────────────────────────────┐
-                   │                                                     │
- ┌─────────────┐   │   ┌────────────┐   ┌────────────┐   ┌───────────┐   │   ┌────────────┐
- │   Input     │   │   │            │   │            │   │           │   │   │   Target   │
- │ Arguments   │──🯛│──🯛│  Frontend  │──🯛│ Middle-end │──🯛│  Backend  │──🯛│──🯛│   Output   │
- │             │   │   │            │   │            │   │           │   │   │            │
- └─────────────┘   │   └────────────┘   └────────────┘   └───────────┘   │   └────────────┘
-                   │                                      Laamu Compiler │
-                   └─────────────────────────────────────────────────────┘
-Input Argument: The source program and the compiler options
-Frontend: Analyzer (source program Recognizing)
-Middle-end: The Optimizer (IR analysis and transformation)
-Backend: The Generator (code emitting)
-Target Output: The output of the compiler
+```mermaid
+flowchart LR;
+    InputArgs[Input Arguments]
+    CompilerFrontend[Frontend]
+    CompilerMiddleEnd[Middle-end]
+    CompilerBackend[Backend]
+    OutTarget[Target Output]
+
+    InputArgs-->Compiler
+    subgraph Compiler [Laamu Compiler]
+        direction LR
+        CompilerFrontend-->CompilerMiddleEnd
+        CompilerMiddleEnd-->CompilerBackend
+    end
+    Compiler-->OutTarget
 ```
+
+1. **Input Argument**: The source program and the compiler options
+2. **Frontend**: Analyzer (source program Recognizing)
+3. **Middle-end**: The Optimizer (IR analysis and transformation)
+4. **Backend**: The Generator (code emitting)
+5. **Target Output**: The output of the compiler
 
 ## Questions and Answer
 
 ### Why designed the program?
 
-Its just started as [main.x](main.x) to write program to print `Internationa Programmer's Day` on *Sept 13th, 2024*, the language exists without having a language translator.
+Its just started as [main.x](main.x) to write program to print `Internationa Programmer's Day` on _Sept 13th, 2024_, the language exists without having a language translator.
 
 The file extension `.x` (mean language for any thing; an extensible algorithmic language)
 
@@ -73,4 +76,3 @@ If you are stuck around why the name `Laamu`, take a look at [the meaning of wor
 ### What about Laamu translator?
 
 Still nothing hatched about the Laamu language ecosystem, it's just that `main.x`
-
